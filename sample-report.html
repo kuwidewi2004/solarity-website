@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solarity – Sample Inspection Report</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0f0f11;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      border-bottom: 1px solid #1f1f25;
+      background: rgba(15, 15, 17, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #c6c6d0;
+      font-size: 0.9rem;
+      border: 1px solid #3f3f46;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .lang-toggle {
+      cursor: pointer;
+      color: #c6c6d0;
+      border: 1px solid #3f3f46;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+
+    .lang-toggle:hover {
+      color: #000;
+      background: #ffd85a;
+    }
+
+    .report-container {
+      max-width: 900px;
+      margin: 40px auto 60px auto;
+      background: #131318;
+      border-radius: 12px;
+      border: 1px solid #23232a;
+      padding: 32px 28px 40px 28px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-top: 18px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: #a0a0b3;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #ffd85a;
+      color: #ffd85a;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #e2e2ee;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      border: 1px solid #23232a;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #181820;
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7f7f88;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .report-container {
+        margin: 20px 12px 40px 12px;
+        padding: 20px 16px 28px 16px;
+      }
+      header {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo" data-key="logo">Solarity</div>
+    <div class="header-right">
+      <a href="index.html" class="back-link" data-key="backHome">← Back to site</a>
+      <div class="lang-toggle" id="langToggle">日本語</div>
+    </div>
+  </header>
+
+  <main class="report-container">
+    <span class="badge" data-key="badgeAuto">Automatically generated sample</span>
+
+    <h1 data-key="srReportTitle">Solarity – Solar PV Thermal Inspection Report</h1>
+    <p class="meta" data-key="srMeta">
+      Site: Kawaguchi Solar Farm • Location: Saitama Prefecture, Japan • Inspection Date: 2025-02-17 • Drone Platform: DJI Matrice 300 RTK • Thermal Camera: Zenmuse H20T • Analyst: Solarity AI Automated System
+    </p>
+
+    <h2 data-key="srSummaryTitle">Executive Summary</h2>
+    <p data-key="srSummaryBody">
+      A total of 27 thermal anomalies were detected across the site. Of these, 4 are classified as Critical, 8 as High, 10 as Medium, and 5 as Low. Estimated energy loss from the identified issues is approximately 1.8% of total site output. Key issues and recommended actions are summarized below.
+    </p>
+
+    <h2 data-key="srOverviewTitle">Detected Hotspots Overview</h2>
+    <table>
+      <thead>
+        <tr>
+          <th data-key="srTableIssue">Issue ID</th>
+          <th data-key="srTableLocation">Panel Location (Row–String–Module)</th>
+          <th data-key="srTableTemp">Temperature Δ</th>
+          <th data-key="srTableSeverity">Severity</th>
+          <th data-key="srTableGPS">GPS Coordinates</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A-001</td>
+          <td>R12-S04-M23</td>
+          <td>+29.4°C</td>
+          <td>🔴 Critical</td>
+          <td>35.874210, 139.724981</td>
+        </tr>
+        <tr>
+          <td>A-002</td>
+          <td>R07-S02-M05</td>
+          <td>+17.1°C</td>
+          <td>🟠 High</td>
+          <td>35.874502, 139.725143</td>
+        </tr>
+        <tr>
+          <td>A-003</td>
+          <td>R03-S10-M41</td>
+          <td>+9.3°C</td>
+          <td>🟡 Medium</td>
+          <td>35.874821, 139.724777</td>
+        </tr>
+        <tr>
+          <td>A-004</td>
+          <td>R18-S01-M12</td>
+          <td>+5.6°C</td>
+          <td>🟢 Low</td>
+          <td>35.874399, 139.724450</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p data-key="srOverviewNote">
+      A complete anomaly list is available in the full report output. This sample shows a subset of the most impactful issues detected by Solarity.
+    </p>
+
+    <h2 data-key="srSeverityTitle">Severity Definitions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th data-key="srSevLevel">Severity</th>
+          <th data-key="srSevDesc">Description</th>
+          <th data-key="srSevAction">Recommended Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🔴 Critical</td>
+          <td data-key="srSevCriticalDesc">Major hotspot, likely cell breakdown or string issue.</td>
+          <td data-key="srSevCriticalAction">Inspect and replace affected modules immediately.</td>
+        </tr>
+        <tr>
+          <td>🟠 High</td>
+          <td data-key="srSevHighDesc">Significant defect that may soon impact energy yield.</td>
+          <td data-key="srSevHighAction">Inspect within 7 days and schedule maintenance.</td>
+        </tr>
+        <tr>
+          <td>🟡 Medium</td>
+          <td data-key="srSevMediumDesc">Developing hotspot or mismatch behavior.</td>
+          <td data-key="srSevMediumAction">Monitor and include in next planned maintenance.</td>
+        </tr>
+        <tr>
+          <td>🟢 Low</td>
+          <td data-key="srSevLowDesc">Minor heating, often environmental or temporary.</td>
+          <td data-key="srSevLowAction">No immediate action required; observe over time.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 data-key="srActionsTitle">Recommended Actions</h2>
+    <ul>
+      <li data-key="srAction1">Replace modules classified as Critical within 48 hours.</li>
+      <li data-key="srAction2">Perform string testing on rows 7, 12, and 18 to confirm electrical behavior.</li>
+      <li data-key="srAction3">Review potential shading or soiling in southern blocks of the site.</li>
+      <li data-key="srAction4">Schedule a follow-up thermal inspection within 30 days after maintenance.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span data-key="footerText">© 2025 Solarity – AI Solar Inspection Reports</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        logo: "Solarity",
+        backHome: "← Back to site",
+        badgeAuto: "Automatically generated sample",
+
+        srReportTitle: "Solarity – Solar PV Thermal Inspection Report",
+        srMeta: "Site: Kawaguchi Solar Farm • Location: Saitama Prefecture, Japan • Inspection Date: 2025-02-17 • Drone Platform: DJI Matrice 300 RTK • Thermal Camera: Zenmuse H20T • Analyst: Solarity AI Automated System",
+
+        srSummaryTitle: "Executive Summary",
+        srSummaryBody: "A total of 27 thermal anomalies were detected across the site. Of these, 4 are classified as Critical, 8 as High, 10 as Medium, and 5 as Low. Estimated energy loss from the identified issues is approximately 1.8% of total site output. Key issues and recommended actions are summarized below.",
+
+        srOverviewTitle: "Detected Hotspots Overview",
+        srTableIssue: "Issue ID",
+        srTableLocation: "Panel Location (Row–String–Module)",
+        srTableTemp: "Temperature Δ",
+        srTableSeverity: "Severity",
+        srTableGPS: "GPS Coordinates",
+        srOverviewNote: "A complete anomaly list is available in the full report output. This sample shows a subset of the most impactful issues detected by Solarity.",
+
+        srSeverityTitle: "Severity Definitions",
+        srSevLevel: "Severity",
+        srSevDesc: "Description",
+        srSevAction: "Recommended Action",
+
+        srSevCriticalDesc: "Major hotspot, likely cell breakdown or string issue.",
+        srSevCriticalAction: "Inspect and replace affected modules immediately.",
+        srSevHighDesc: "Significant defect that may soon impact energy yield.",
+        srSevHighAction: "Inspect within 7 days and schedule maintenance.",
+        srSevMediumDesc: "Developing hotspot or mismatch behavior.",
+        srSevMediumAction: "Monitor and include in next planned maintenance.",
+        srSevLowDesc: "Minor heating, often environmental or temporary.",
+        srSevLowAction: "No immediate action required; observe over time.",
+
+        srActionsTitle: "Recommended Actions",
+        srAction1: "Replace modules classified as Critical within 48 hours.",
+        srAction2: "Perform string testing on rows 7, 12, and 18 to confirm electrical behavior.",
+        srAction3: "Review potential shading or soiling in southern blocks of the site.",
+        srAction4: "Schedule a follow-up thermal inspection within 30 days after maintenance.",
+
+        footerText: "© 2025 Solarity – AI Solar Inspection Reports"
+      },
+
+      ja: {
+        logo: "ソラリティ",
+        backHome: "← サイトに戻る",
+        badgeAuto: "自動生成サンプル",
+
+        srReportTitle: "Solarity – ソーラーPVサーマル点検レポート",
+        srMeta: "サイト名: 川口ソーラーファーム • 所在地: 埼玉県 • 点検日: 2025年2月17日 • ドローン: DJI Matrice 300 RTK • サーマルカメラ: Zenmuse H20T • 解析: Solarity AI 自動生成システム",
+
+        srSummaryTitle: "概要",
+        srSummaryBody: "サイト全体で27件の熱異常を検出しました。そのうち4件はクリティカル、8件は高、10件は中、5件は低と分類されています。推定される発電損失は、サイト総出力のおよそ1.8％です。主な異常と推奨アクションを以下にまとめます。",
+
+        srOverviewTitle: "検出異常の概要",
+        srTableIssue: "異常ID",
+        srTableLocation: "パネル位置 (列–ストリング–モジュール)",
+        srTableTemp: "温度差",
+        srTableSeverity: "重大度",
+        srTableGPS: "GPS座標",
+        srOverviewNote: "全ての異常一覧は完全版レポートで確認できます。ここでは影響度の高い一部のみを表示しています。",
+
+        srSeverityTitle: "重大度の定義",
+        srSevLevel: "重大度",
+        srSevDesc: "説明",
+        srSevAction: "推奨対応",
+
+        srSevCriticalDesc: "セル破損やストリング異常など、重大なホットスポットの可能性。",
+        srSevCriticalAction: "対象モジュールを即時に点検・交換してください。",
+        srSevHighDesc: "近い将来、発電量に大きな影響を与える可能性のある不具合。",
+        srSevHighAction: "7日以内に現地点検を行い、必要に応じて修理・交換を実施してください。",
+        srSevMediumDesc: "初期段階のホットスポットまたはミスマッチ挙動の可能性。",
+        srSevMediumAction: "状況を監視し、次回の定期メンテナンスに組み込んでください。",
+        srSevLowDesc: "軽微な加熱であり、多くは環境要因や一時的な現象です。",
+        srSevLowAction: "緊急対応は不要ですが、今後の点検で推移を確認してください。",
+
+        srActionsTitle: "推奨アクション",
+        srAction1: "クリティカルに分類されたモジュールは48時間以内に交換してください。",
+        srAction2: "7・12・18列のストリング試験を実施し、電気的な異常がないか確認してください。",
+        srAction3: "サイト南側エリアにおける日陰や汚れの影響を確認してください。",
+        srAction4: "保守作業の完了後、30日以内を目安に再度サーマル点検を実施することを推奨します。",
+
+        footerText: "© 2025 ソラリティ – AIソーラー点検レポート"
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      const dict = translations[lang];
+      Object.keys(dict).forEach(key => {
+        const el = document.querySelector(`[data-key="${key}"]`);
+        if (el) {
+          el.innerText = dict[key];
+        }
+      });
+
+      const toggle = document.getElementById("langToggle");
+      toggle.innerText = lang === "en" ? "日本語" : "EN";
+
+      document.documentElement.lang = lang === "en" ? "en" : "ja";
+      document.title = lang === "en"
+        ? "Solarity – Sample Inspection Report"
+        : "ソラリティ – サンプル点検レポート";
+    }
+
+    applyLanguage(currentLang);
+
+    document.getElementById("langToggle").onclick = () => {
+      currentLang = currentLang === "en" ? "ja" : "en";
+      applyLanguage(currentLang);
+    };
+  </script>
+
+</body>
+</html>

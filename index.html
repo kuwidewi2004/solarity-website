@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solarity – AI Solar Inspection Reports</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0f0f11;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* STRIPE-STYLE HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* LOGO */
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+
+    .logo-img {
+      max-width: 140px;
+      height: auto;
+      display: block;
+      filter: brightness(1.8) contrast(1.2);
+    }
+
+    /* NAV */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 24px;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #c6c6d0;
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 4px 0;
+      transition: color 0.2s ease, opacity 0.2s ease;
+      opacity: 0.9;
+    }
+
+    .main-nav a:hover {
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    /* RIGHT SIDE ACTIONS */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle {
+      cursor: pointer;
+      color: #e5e5f5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .lang-toggle:hover {
+      color: #050509;
+      background: #ffd85a;
+      border-color: #ffd85a;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 550px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .subtext {
+      font-size: 1.1rem;
+      color: #c6c6d0;
+      margin-bottom: 30px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: 12px;
+      display: inline-block;
+      transition: 0.25s;
+    }
+
+    .btn-primary {
+      background: #ffd85a;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: #ffcd2e;
+    }
+
+    .btn-outline {
+      border: 1px solid #3f3f46;
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+    }
+
+    /* HERO IMAGE */
+    .hero-img {
+      margin-top: 40px;
+      width: 500px;
+      max-width: 90%;
+      border-radius: 12px;
+      border: 1px solid #2a2a2f;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    /* CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #16161a;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #23232a;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #ffd85a;
+    }
+
+    /* REPORT FORM SECTION */
+    .report-section-intro {
+      max-width: 700px;
+      margin-bottom: 30px;
+      color: #c6c6d0;
+    }
+
+    .report-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .report-form {
+      background: #15151a;
+      border-radius: 12px;
+      border: 1px solid #23232a;
+      padding: 24px;
+    }
+
+    .form-row {
+      margin-bottom: 16px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #d4d4dd;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #33333b;
+      background: #0f0f13;
+      color: #f9f9ff;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-row input[type="file"] {
+      padding: 6px 0;
+      background: transparent;
+      border: none;
+      color: #d4d4dd;
+    }
+
+    .form-row small {
+      font-size: 0.8rem;
+      color: #8f8fa0;
+    }
+
+    .report-submit {
+      margin-top: 8px;
+    }
+
+    .btn-submit {
+      border: none;
+      cursor: pointer;
+    }
+
+    .report-aside {
+      font-size: 0.9rem;
+      color: #b5b5c5;
+    }
+
+    .report-aside strong {
+      color: #ffd85a;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 80px;
+      padding: 30px;
+      text-align: center;
+      color: #7f7f88;
+      border-top: 1px solid #1f1f25;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 10px 20px;
+        gap: 12px;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+      .section {
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .report-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- STRIPE-STYLE HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrapper">
+        <img src="solaritylogo_cropped_tighter.png" class="logo-img" alt="Solarity logo">
+      </div>
+
+      <nav class="main-nav">
+        <a href="#features" data-key="navFeatures">Features</a>
+        <a href="#workflow" data-key="navWorkflow">How It Works</a>
+        <a href="#pricing" data-key="navPricing">Pricing</a>
+        <a href="#contact" data-key="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" id="langToggle">日本語</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1 data-key="heroTitle">AI-powered solar inspection reports—built automatically.</h1>
+
+      <p class="subtext" data-key="heroSubtitle">
+        Solarity goes beyond hotspot detection. Upload infrared drone images and receive a complete inspection report with severity rankings, panel coordinates, and actionable insights—all in minutes.
+      </p>
+
+      <a class="btn btn-primary" data-key="heroBtn1" href="#report">Generate a Report</a>
+      <a class="btn btn-outline" data-key="heroBtn2" href="sample-report.html" target="_blank">See Sample Report</a>
+    </div>
+
+    <img src="websitephoto.png" class="hero-img" alt="Drone infrared solar panel inspection">
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section">
+    <h2 data-key="featuresTitle">Why Solarity?</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-key="f1Title">Automatic Report Generation</h3>
+        <p data-key="f1Desc">Upload your IR images and let Solarity build a professional inspection report—ready to send to clients.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="f2Title">High-Precision Hotspot Detection</h3>
+        <p data-key="f2Desc">AI analyzes thousands of frames to identify anomalies and module defects with accuracy.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="f3Title">Panel-Level Mapping</h3>
+        <p data-key="f3Desc">Every hotspot is tagged with exact row, string, and module location for fast troubleshooting.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="f4Title">Severity Scoring</h3>
+        <p data-key="f4Desc">Issues are automatically sorted by criticality so your team knows what to fix first.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="f5Title">PDF + CSV Export</h3>
+        <p data-key="f5Desc">Share clear, structured, and branded reports—instantly exportable.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="f6Title">Multi-Site Management</h3>
+        <p data-key="f6Desc">Track inspections across multiple solar farms and build long-term maintenance records.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="workflow" class="section">
+    <h2 data-key="workflowTitle">How It Works</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-key="w1Title">1. Upload IR Images</h3>
+        <p data-key="w1Desc">Drag-and-drop thermal images or video from your drone.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="w2Title">2. AI Detects Hotspots</h3>
+        <p data-key="w2Desc">Solarity analyzes every frame automatically.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="w3Title">3. Review & Prioritize</h3>
+        <p data-key="w3Desc">View a clean dashboard of issues by severity.</p>
+      </div>
+      <div class="card">
+        <h3 data-key="w4Title">4. Download Report</h3>
+        <p data-key="w4Desc">Export a polished, client-ready inspection report in seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT FORM -->
+  <section id="report" class="section">
+    <h2 data-key="reportTitle">Submit a site for analysis</h2>
+
+    <p class="report-section-intro" data-key="reportIntro">
+      Upload your solar farm layout and infrared imagery. Solarity handles the rest—automated hotspot detection, severity ranking, and a clean report you can send directly to your client. Early access users typically receive a full report within 24 hours.
+    </p>
+
+    <div class="report-layout">
+      <form class="report-form" action="#" method="post" enctype="multipart/form-data">
+        <div class="form-row">
+          <label for="name" data-key="reportNameLabel">Your name</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Alex Tanaka" />
+        </div>
+
+        <div class="form-row">
+          <label for="email" data-key="reportEmailLabel">Work email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" />
+        </div>
+
+        <div class="form-row">
+          <label for="company" data-key="reportCompanyLabel">Company / Organization</label>
+          <input id="company" name="company" type="text" placeholder="Drone operator, EPC, utility, etc." />
+        </div>
+
+        <div class="form-row">
+          <label for="site-size" data-key="reportSizeLabel">Site size (MW or number of modules)</label>
+          <input id="site-size" name="site_size" type="text" placeholder="e.g. 5 MW, ~9,000 modules" />
+        </div>
+
+        <div class="form-row">
+          <label for="blueprint" data-key="reportBlueprintLabel">Solar farm layout / blueprint</label>
+          <input id="blueprint" name="blueprint" type="file" />
+          <small data-key="reportBlueprintHelp">Upload a site layout, as-built drawing, or row/string map (PDF, PNG, JPG).</small>
+        </div>
+
+        <div class="form-row">
+          <label for="ir-images" data-key="reportIRLabel">IR images or video</label>
+          <input id="ir-images" name="ir_images" type="file" multiple />
+          <small data-key="reportIRHelp">You can upload multiple thermal images or a short IR video export.</small>
+        </div>
+
+        <div class="form-row">
+          <label for="notes" data-key="reportNotesLabe">Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Anything we should know about this site, known issues, access constraints, etc."></textarea>
+        </div>
+
+        <div class="report-submit">
+          <button type="submit" class="btn btn-primary btn-submit" data-key="reportSubmitBtn">
+            Submit for review
+          </button>
+        </div>
+      </form>
+
+      <div class="report-aside">
+        <p data-key="reportAside1">
+          <strong>Fast turnaround.</strong> For typical sites (1–20 MW), Solarity’s pipeline can process your data and generate a full report within a day once your files are received.
+        </p>
+        <p data-key="reportAside2">
+          <strong>No complex setup.</strong> You don’t need to change how you fly—just upload the IR exports you already capture from your drone platform.
+        </p>
+        <p data-key="reportAside3">
+          <strong>Consistent, client-ready format.</strong> Every report includes panel-level coordinates, anomaly classification, severity ranking, and exportable tables your O&M teams can act on immediately.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section">
+    <h2 data-key="pricingTitle">Pricing</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-key="p1Title">Individual</h3>
+        <p data-key="p1Desc">Freelance operators</p>
+        <p><strong data-key="p1Price">$160 / month</strong></p>
+        <p data-key="p1Sites">Included Sites: 3</p>
+        <p data-key="p1Extra">Extra Site: $320</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="p2Title">Small Company</h3>
+        <p data-key="p2Desc">Teams of 3–10 staff</p>
+        <p><strong data-key="p2Price">$520 / month</strong></p>
+        <p data-key="p2Sites">Included Sites: 5</p>
+        <p data-key="p2Extra">Extra Site: $280</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="p3Title">Mid-Size</h3>
+        <p data-key="p3Desc">O&M and large drone operations</p>
+        <p><strong data-key="p3Price">$1,900 / month</strong></p>
+        <p data-key="p3Sites">Included Sites: 20</p>
+        <p data-key="p3Extra">Extra Site: $190</p>
+      </div>
+
+      <div class="card">
+        <h3 data-key="p4Title">Enterprise</h3>
+        <p data-key="p4Desc">Utilities, IPPs, national portfolios</p>
+        <p><strong data-key="p4Price">$130,000 / year</strong></p>
+        <p data-key="p4Sites">Included Sites: 200–400</p>
+        <p data-key="p4Extra">Extra Site: $125</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 data-key="contactTitle">Contact</h2>
+    <p data-key="contactDesc">
+      Get in touch to learn how Solarity can fit into your inspection workflow.
+    </p>
+
+    <!-- NEW EMAIL INSERTED HERE -->
+    <p style="margin-top: 20px; font-size: 1.1rem; color: #e0e0e7;">
+      <strong>Professional Contact:</strong>
+      <a href="mailto:kuon@solarity.ai" style="color: #ffd85a; text-decoration: none;">
+        kuon@solarity.ai
+      </a>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span data-key="footerText">© 2025 Solarity – AI Solar Inspection Reports</span>
+  </footer>
+
+  <!-- LANGUAGE SCRIPT -->
+  <script>
+    const translations = {
+      en: {
+        navFeatures: "Features",
+        navWorkflow: "How It Works",
+        navPricing: "Pricing",
+        navContact: "Contact",
+
+        heroTitle: "AI-powered solar inspection reports—built automatically.",
+        heroSubtitle: "Solarity goes beyond hotspot detection. Upload infrared drone images and receive a complete inspection report with severity rankings, panel coordinates, and actionable insights—all in minutes.",
+        heroBtn1: "Generate a Report",
+        heroBtn2: "See Sample Report",
+
+        featuresTitle: "Why Solarity?",
+
+        f1Title: "Automatic Report Generation",
+        f1Desc: "Upload your IR images and let Solarity build a professional inspection report—ready to send to clients.",
+        f2Title: "High-Precision Hotspot Detection",
+        f2Desc: "AI analyzes thousands of frames to identify anomalies and module defects with accuracy.",
+        f3Title: "Panel-Level Mapping",
+        f3Desc: "Every hotspot is tagged with exact row, string, and module location for fast troubleshooting.",
+        f4Title: "Severity Scoring",
+        f4Desc: "Issues are automatically sorted by criticality so your team knows what to fix first.",
+        f5Title: "PDF + CSV Export",
+        f5Desc: "Share clear, structured, and branded reports—instantly exportable.",
+        f6Title: "Multi-Site Management",
+        f6Desc: "Track inspections across multiple solar farms and build long-term maintenance records.",
+
+        workflowTitle: "How It Works",
+        w1Title: "1. Upload IR Images",
+        w1Desc: "Drag-and-drop thermal images or video from your drone.",
+        w2Title: "2. AI Detects Hotspots",
+        w2Desc: "Solarity analyzes every frame automatically.",
+        w3Title: "3. Review & Prioritize",
+        w3Desc: "View a clean dashboard of issues by severity.",
+        w4Title: "4. Download Report",
+        w4Desc: "Export a polished, client-ready inspection report in seconds.",
+
+        /* Report form */
+        reportTitle: "Submit a site for analysis",
+        reportIntro: "Upload your solar farm layout and infrared imagery. Solarity handles the rest—automated hotspot detection, severity ranking, and a clean report you can send directly to your client.",
+        reportNameLabel: "Your name",
+        reportEmailLabel: "Work email",
+        reportCompanyLabel: "Company / Organization",
+        reportSizeLabel: "Site size (MW or number of modules)",
+        reportBlueprintLabel: "Solar farm layout / blueprint",
+        reportBlueprintHelp: "Upload a site layout, as-built drawing, or row/string map (PDF, PNG, JPG).",
+        reportIRLabel: "IR images or video",
+        reportIRHelp: "You can upload multiple thermal images or a short IR video export.",
+        reportNotesLabel: "Notes (optional)",
+        reportSubmitBtn: "Submit for review",
+
+        reportAside1: "Fast turnaround. For typical sites (1–20 MW), Solarity’s pipeline can process your data and generate a full report within a day once your files are received.",
+        reportAside2: "No complex setup. You don’t need to change how you fly—just upload the IR exports you already capture from your drone platform.",
+        reportAside3: "Consistent, client-ready format. Every report includes panel-level coordinates, anomaly classification, severity ranking, and exportable tables your O&M teams can act on immediately.",
+
+        pricingTitle: "Pricing",
+
+        p1Title: "Individual",
+        p1Desc: "Freelance operators",
+        p1Price: "$160 / month",
+        p1Sites: "Included Sites: 3",
+        p1Extra: "Extra Site: $320",
+
+        p2Title: "Small Company",
+        p2Desc: "Teams of 3–10 staff",
+        p2Price: "$520 / month",
+        p2Sites: "Included Sites: 5",
+        p2Extra: "Extra Site: $280",
+
+        p3Title: "Mid-Size",
+        p3Desc: "O&M and large drone operations",
+        p3Price: "$1,900 / month",
+        p3Sites: "Included Sites: 20",
+        p3Extra: "Extra Site: $190",
+
+        p4Title: "Enterprise",
+        p4Desc: "Utilities, IPPs, national portfolios",
+        p4Price: "$130,000 / year",
+        p4Sites: "Included Sites: 200–400",
+        p4Extra: "Extra Site: $125",
+
+        contactTitle: "Contact",
+        contactDesc: "Get in touch to learn how Solarity can fit into your inspection workflow.",
+        footerText: "© 2025 Solarity – AI Solar Inspection Reports",
+      },
+
+      ja: {
+        navFeatures: "特徴",
+        navWorkflow: "使い方",
+        navPricing: "料金",
+        navContact: "お問い合わせ",
+
+        heroTitle: "AIが自動で作成するソーラー点検レポート",
+        heroSubtitle: "Solarityはホットスポット検出だけではありません。赤外線ドローン画像をアップロードするだけで、深刻度ランク、パネル座標、改善提案を含むプロ仕様の点検レポートを数分で生成します。",
+        heroBtn1: "レポートを依頼する",
+        heroBtn2: "サンプルレポートを見る",
+
+        featuresTitle: "Solarityが選ばれる理由",
+
+        f1Title: "自動レポート生成",
+        f1Desc: "IR画像をアップロードするだけで、クライアントに渡せるプロ品質のレポートを作成できます。",
+        f2Title: "高精度ホットスポット検出",
+        f2Desc: "AIが多数のフレームを分析し、異常箇所や欠陥を正確に特定します。",
+        f3Title: "パネルレベルの位置特定",
+        f3Desc: "各ホットスポットは、列・ストリング・モジュール位置とともに表示されます。",
+        f4Title: "深刻度スコアリング",
+        f4Desc: "重要度に基づき問題を自動分類し、優先順位を明確にします。",
+        f5Title: "PDF・CSVエクスポート",
+        f5Desc: "わかりやすく整理されたレポートを簡単に共有できます。",
+        f6Title: "複数サイト管理",
+        f6Desc: "複数ソーラーサイトを一元管理し、過去の点検履歴も追跡できます。",
+
+        workflowTitle: "Solarityの使い方",
+        w1Title: "1. IR画像をアップロード",
+        w1Desc: "ドローン撮影した熱画像または動画をドラッグ＆ドロップします。",
+        w2Title: "2. AIがホットスポットを検出",
+        w2Desc: "Solarityがフレーム全体を自動スキャンし異常を特定します。",
+        w3Title: "3. 確認と優先順位付け",
+        w3Desc: "深刻度順に整理されたダッシュボードで問題を確認できます。",
+        w4Title: "4. レポートをダウンロード",
+        w4Desc: "すぐにクライアント向けレポートを生成して共有できます。",
+
+        reportTitle: "サイト情報を送信して解析を依頼",
+        reportIntro: "ソーラーファームのレイアウトと赤外線画像をアップロードするだけで、あとはSolarityにお任せください。ホットスポット検出、深刻度ランク付け、クライアントにそのまま提出できるレポートまで自動生成します。早期アクセスのユーザー様には、通常24時間以内にレポートをお返しします。",
+        reportNameLabel: "お名前",
+        reportEmailLabel: "メールアドレス（勤務先）",
+        reportCompanyLabel: "会社名・組織名",
+        reportSizeLabel: "サイト規模（MWまたはモジュール枚数）",
+        reportBlueprintLabel: "ソーラーファーム図面・レイアウト",
+        reportBlueprintHelp: "サイトレイアウト・As-built図・列／ストリングマップなど（PDF・PNG・JPG対応）。",
+        reportIRLabel: "IR画像または動画",
+        reportIRHelp: "複数の熱画像、または短いIR動画を書き出したファイルをアップロードできます。",
+        reportNotesLabel: "補足情報（任意）",
+        reportSubmitBtn: "内容を送信",
+
+        reportAside1: "迅速な対応。1〜20MW程度の標準的なサイトであれば、ファイルを受領してから通常1営業日以内にレポートをお届けできます。",
+        reportAside2: "新しいワークフローは不要。普段どおりにドローンを飛ばし、既に取得しているIRデータを書き出してアップロードするだけです。",
+        reportAside3: "クライアント向けフォーマットで統一。各パネルの座標、異常種別、深刻度ランク、O&Mチームがそのまま使えるテーブル形式でレポートを提供します。",
+
+        pricingTitle: "料金",
+
+        p1Title: "個人プラン",
+        p1Desc: "フリーランス操縦士向け",
+        p1Price: "月額 ¥15,000〜¥25,000",
+        p1Sites: "含まれるサイト数: 3",
+        p1Extra: "追加サイト: ¥40,000",
+
+        p2Title: "小規模企業",
+        p2Desc: "3〜10名のチーム向け",
+        p2Price: "月額 ¥60,000〜¥90,000",
+        p2Sites: "含まれるサイト数: 5",
+        p2Extra: "追加サイト: ¥30,000〜¥50,000",
+
+        p3Title: "中規模企業",
+        p3Desc: "O&M企業、大規模ドローン事業者向け",
+        p3Price: "月額 ¥200,000〜¥350,000",
+        p3Sites: "含まれるサイト数: 20",
+        p3Extra: "追加サイト: ¥20,000〜¥35,000",
+
+        p4Title: "エンタープライズ",
+        p4Desc: "IPP・電力会社向け",
+        p4Price: "年間 ¥7M〜¥30M",
+        p4Sites: "含まれるサイト数: 200〜400",
+        p4Extra: "追加サイト: ¥10,000〜¥25,000",
+
+        contactTitle: "お問い合わせ",
+        contactDesc: "Solarityをワークフローに導入する方法についてお気軽にご相談ください。",
+        footerText: "© 2025 ソラリティ – AIソーラー点検レポート",
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      const dict = translations[lang];
+      Object.keys(dict).forEach(key => {
+        const el = document.querySelector(`[data-key="${key}"]`);
+        if (el) el.innerText = dict[key];
+      });
+
+      document.getElementById("langToggle").innerText =
+        lang === "en" ? "日本語" : "EN";
+
+      document.documentElement.lang = lang === "en" ? "en" : "ja";
+    }
+
+    applyLanguage(currentLang);
+
+    document.getElementById("langToggle").onclick = () => {
+      currentLang = currentLang === "en" ? "ja" : "en";
+      applyLanguage(currentLang);
+    };
+  </script>
+
+</body>
+</html>
