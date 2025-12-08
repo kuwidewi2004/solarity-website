@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – Solarity AI</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0f0f11;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+
+    .logo-img {
+      max-width: 140px;
+      height: auto;
+      display: block;
+      filter: brightness(1.8) contrast(1.2);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 24px;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #c6c6d0;
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 4px 0;
+      transition: color 0.2s ease, opacity 0.2s ease;
+      opacity: 0.9;
+    }
+
+    .main-nav a:hover {
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle {
+      cursor: pointer;
+      color: #e5e5f5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .lang-toggle:hover {
+      color: #050509;
+      background: #ffd85a;
+      border-color: #ffd85a;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .about-hero {
+      margin-bottom: 40px;
+      max-width: 720px;
+      color: #c6c6d0;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-photo {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 16px;
+      border: 1px solid #23232a;
+      background: #111118;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .about-photo-placeholder {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 16px;
+      border: 1px dashed #33333b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #8f8fa0;
+      background: radial-gradient(circle at top left, #1c1c22, #0f0f11);
+      aspect-ratio: 3 / 4;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .about-text p {
+      color: #c6c6d0;
+      margin-bottom: 14px;
+    }
+
+    .about-text strong {
+      color: #ffffff;
+    }
+
+    .cta-row {
+      margin-top: 40px;
+      font-size: 0.95rem;
+      color: #d0d0e0;
+    }
+
+    .cta-row a {
+      color: #ffd85a;
+      text-decoration: none;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 30px;
+      text-align: center;
+      color: #7f7f88;
+      border-top: 1px solid #1f1f25;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 10px 20px;
+        gap: 12px;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .section {
+        padding: 0 20px;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo,
+      .about-photo-placeholder {
+        max-width: 220px;
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrapper">
+        <a href="index.html">
+          <img src="solaritylogo_cropped_tighter.png" class="logo-img" alt="Solarity logo">
+        </a>
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html#features" data-key="navFeatures">Features</a>
+        <a href="about.html" data-key="navAbout">About</a>
+        <a href="index.html#workflow" data-key="navWorkflow">How It Works</a>
+        <a href="index.html#pricing" data-key="navPricing">Pricing</a>
+        <a href="index.html#contact" data-key="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" id="langToggle">日本語</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="about-hero">
+      <h1 data-key="aboutTitle">About Solarity AI</h1>
+      <p data-key="aboutIntro">
+        Solarity AI exists to remove the bottlenecks in solar inspections—turning raw infrared data into clean, reliable reports that operators can act on immediately. Behind the product is a founder who has worked directly in the field, flying drones and maintaining solar assets.
+      </p>
+    </div>
+
+    <div class="about-layout">
+      <div>
+        <!-- Replace with your real founder photo -->
+        <div class="about-photo-placeholder" data-key="aboutPhotoPlaceholder">
+          Founder photo – Kuon Sugawara<br /> (Add your image here)
+        </div>
+        <!-- Example if you have a real photo:
+        <img src="founder.jpg" alt="Founder – Kuon Sugawara" class="about-photo" />
+        -->
+      </div>
+
+      <div class="about-text">
+        <h2 data-key="aboutFounderName">Founder – Kuon Sugawara</h2>
+        <p data-key="aboutP1">
+          Kuon Sugawara is the founder of <strong>Solarity AI</strong>, a next-generation analytics platform transforming how solar farms detect and report panel defects. With hands-on experience in <strong>solar panel maintenance and drone-based infrared inspections</strong>, he observed a major industry bottleneck: the slow, manual, and error-prone process of hotspot detection and report writing.
+        </p>
+        <p data-key="aboutP2">
+          His academic background in <strong>mathematics and economics</strong> at the <strong>University of Toronto</strong> provides a strong analytical foundation for building reliable, scalable AI systems. Combined with practical field experience, Kuon brings a unique ability to bridge deep technical reasoning with real-world operational understanding.
+        </p>
+        <p data-key="aboutP3">
+          Solarity AI was created from a clear vision: <strong>to make AI-powered analysis the standard procedure for solar inspections worldwide</strong>. By automating hotspot detection and report generation, Solarity aims to help operators improve efficiency, reduce downtime, and accelerate the transition to a more resilient and sustainable energy future.
+        </p>
+
+        <div class="cta-row">
+          <span data-key="aboutCTA">
+            To learn more about how Solarity AI can support your inspections, visit the main site or contact:
+          </span>
+          <br />
+          <a href="mailto:kuon@solarity.ai">kuon@solarity.ai</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span data-key="footerText">© 2025 Solarity – AI Solar Inspection Reports</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navFeatures: "Features",
+        navAbout: "About",
+        navWorkflow: "How It Works",
+        navPricing: "Pricing",
+        navContact: "Contact",
+
+        aboutTitle: "About Solarity AI",
+        aboutIntro: "Solarity AI exists to remove the bottlenecks in solar inspections—turning raw infrared data into clean, reliable reports that operators can act on immediately. Behind the product is a founder who has worked directly in the field, flying drones and maintaining solar assets.",
+        aboutPhotoPlaceholder: "Founder photo – Kuon Sugawara\n(Add your image here)",
+        aboutFounderName: "Founder – Kuon Sugawara",
+        aboutP1: "Kuon Sugawara is the founder of Solarity AI, a next-generation analytics platform transforming how solar farms detect and report panel defects. With hands-on experience in solar panel maintenance and drone-based infrared inspections, he observed a major industry bottleneck: the slow, manual, and error-prone process of hotspot detection and report writing.",
+        aboutP2: "His academic background in mathematics and economics at the University of Toronto provides a strong analytical foundation for building reliable, scalable AI systems. Combined with practical field experience, Kuon brings a unique ability to bridge deep technical reasoning with real-world operational understanding.",
+        aboutP3: "Solarity AI was created from a clear vision: to make AI-powered analysis the standard procedure for solar inspections worldwide. By automating hotspot detection and report generation, Solarity aims to help operators improve efficiency, reduce downtime, and accelerate the transition to a more resilient and sustainable energy future.",
+        aboutCTA: "To learn more about how Solarity AI can support your inspections, visit the main site or contact:",
+
+        footerText: "© 2025 Solarity – AI Solar Inspection Reports",
+      },
+
+      ja: {
+        navFeatures: "特徴",
+        navAbout: "概要",
+        navWorkflow: "使い方",
+        navPricing: "料金",
+        navContact: "お問い合わせ",
+
+        aboutTitle: "Solarity AIについて",
+        aboutIntro: "Solarity AIは、ソーラー点検におけるボトルネックを解消し、生の赤外線データから、現場がすぐに行動に移せる信頼性の高いレポートを自動生成することを目指しています。その背景には、実際にドローンを飛ばし、ソーラー設備の保守に携わってきた創業者の経験があります。",
+        aboutPhotoPlaceholder: "代表者写真 – 菅原 空音\n（ここに画像を追加してください）",
+        aboutFounderName: "代表者 – 菅原 空音",
+        aboutP1: "菅原 空音は、ソーラーファームの欠陥検出とレポート作成を変革するアナリティクスプラットフォーム「Solarity AI」の創業者です。ソーラーパネル保守やドローンによる赤外線点検の実務経験を通じて、ホットスポット検出とレポート作成が非常に時間のかかる手作業であり、現場のボトルネックになっていることを実感しました。",
+        aboutP2: "トロント大学での数学・経済学のバックグラウンドにより、信頼性が高くスケーラブルなAIシステムを設計するための強力な分析基盤を持っています。現場経験と理論的な分析力の両方を生かし、技術とオペレーションのギャップを埋めることができるのが菅原の強みです。",
+        aboutP3: "Solarity AIは、「AIによる解析をソーラー点検の標準プロセスにする」という明確なビジョンのもとに立ち上げられました。ホットスポット検出とレポート作成を自動化することで、運用効率を高め、ダウンタイムを減らし、より強靭でサステナブルなエネルギーインフラへの移行を加速させることを目指しています。",
+        aboutCTA: "Solarity AIの導入や詳細については、メインサイトをご覧いただくか、以下のメールアドレスまでお問い合わせください。",
+
+        footerText: "© 2025 ソラリティ – AIソーラー点検レポート",
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      const dict = translations[lang];
+      Object.keys(dict).forEach(key => {
+        const el = document.querySelector(`[data-key="${key}"]`);
+        if (el) {
+          el.innerText = dict[key];
+        }
+      });
+
+      document.getElementById("langToggle").innerText =
+        lang === "en" ? "日本語" : "EN";
+
+      document.documentElement.lang = lang === "en" ? "en" : "ja";
+    }
+
+    applyLanguage(currentLang);
+
+    document.getElementById("langToggle").onclick = () => {
+      currentLang = currentLang === "en" ? "ja" : "en";
+      applyLanguage(currentLang);
+    };
+  </script>
+</body>
+</html>
